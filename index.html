@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organic SVG Scroll Build</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 240vh;
+  background: #000;
+  overscroll-behavior: none;
+}
+
+#scroll-container {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#svg-wrapper {
+  width: 92vw;
+  max-width: 900px;
+  aspect-ratio: 16 / 9;
+}
+
+svg {
+  width: 100%;
+  height: 100%;
+}
+
+.layer {
+  opacity: 0;
+  transition: opacity 0.07s linear;
+  will-change: opacity;
+}
+</style>
+</head>
+
+<body>
+
+<div id="scroll-container">
+<div id="svg-wrapper">
+
+<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid meet">
+
+<defs>
+  <!-- 20 organische maskers -->
+  <mask id="m0"><path d="M0 0 H1600 V60 C1200 80 400 40 0 70 Z" fill="white"/></mask>
+  <mask id="m1"><path d="M0 60 C400 100 1200 20 1600 80 V130 H0 Z" fill="white"/></mask>
+  <mask id="m2"><path d="M0 120 C300 160 900 90 1600 150 V190 H0 Z" fill="white"/></mask>
+  <mask id="m3"><path d="M0 180 C500 210 1000 160 1600 220 V260 H0 Z" fill="white"/></mask>
+  <mask id="m4"><path d="M0 250 C350 300 1200 240 1600 300 V340 H0 Z" fill="white"/></mask>
+  <mask id="m5"><path d="M0 320 C450 350 950 300 1600 360 V400 H0 Z" fill="white"/></mask>
+  <mask id="m6"><path d="M0 380 C500 430 1100 360 1600 420 V460 H0 Z" fill="white"/></mask>
+  <mask id="m7"><path d="M0 450 C400 500 1000 430 1600 490 V530 H0 Z" fill="white"/></mask>
+  <mask id="m8"><path d="M0 520 C600 560 1200 500 1600 560 V600 H0 Z" fill="white"/></mask>
+  <mask id="m9"><path d="M0 580 C500 630 1000 560 1600 620 V660 H0 Z" fill="white"/></mask>
+  <mask id="m10"><path d="M0 650 C350 700 950 640 1600 700 V740 H0 Z" fill="white"/></mask>
+  <mask id="m11"><path d="M0 720 C450 770 1100 710 1600 770 V810 H0 Z" fill="white"/></mask>
+  <mask id="m12"><path d="M0 780 C300 820 900 760 1600 820 V860 H0 Z" fill="white"/></mask>
+  <mask id="m13"><path d="M0 840 C400 880 1200 830 1600 880 V920 H0 Z" fill="white"/></mask>
+  <mask id="m14"><path d="M0 900 C500 940 1000 880 1600 940 V980 H0 Z" fill="white"/></mask>
+  <mask id="m15"><path d="M0 960 C600 1000 1100 940 1600 1000 V1040 H0 Z" fill="white"/></mask>
+  <mask id="m16"><path d="M0 1020 C450 1060 1000 1000 1600 1060 V1100 H0 Z" fill="white"/></mask>
+  <mask id="m17"><path d="M0 1080 C350 1120 950 1060 1600 1120 V1160 H0 Z" fill="white"/></mask>
+  <mask id="m18"><path d="M0 1140 C500 1180 1200 1120 1600 1180 V1220 H0 Z" fill="white"/></mask>
+  <mask id="m19"><path d="M0 1200 H1600 V1400 H0 Z" fill="white"/></mask>
+</defs>
+
+<!-- 20 lagen -->
+<image href="image.jpg" width="1600" height="900" mask="url(#m0)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m1)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m2)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m3)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m4)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m5)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m6)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m7)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m8)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m9)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m10)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m11)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m12)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m13)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m14)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m15)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m16)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m17)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m18)" class="layer"/>
+<image href="image.jpg" width="1600" height="900" mask="url(#m19)" class="layer"/>
+
+</svg>
+</div>
+</div>
+
+<script>
+const layers = document.querySelectorAll('.layer');
+const total = layers.length;
+
+function update() {
+  const scrollTop = window.scrollY;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = Math.min(scrollTop / maxScroll, 1);
+  const visible = Math.max(1, Math.floor(progress * total));
+
+  layers.forEach((layer, i) => {
+    layer.style.opacity = i < visible ? 1 : 0;
+  });
+}
+
+window.addEventListener('scroll', update, { passive: true });
+update();
+</script>
+
+</body>
+</html>
